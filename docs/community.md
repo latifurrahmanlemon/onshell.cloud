@@ -62,7 +62,8 @@ user that runs PM2, back up the database, then:
 ```bash
 cd /home/onshell/htdocs/onshell.cloud
 set -a && source .env && set +a
-git pull --ff-only origin master &&
+git switch dev &&
+git pull --ff-only origin dev &&
 yarn install --immutable &&
 yarn db:generate &&
 yarn db:deploy &&

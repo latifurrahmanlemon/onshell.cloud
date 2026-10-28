@@ -439,7 +439,8 @@ Then set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` i
 ```bash
 cd ~/htdocs/onshell.cloud
 set -a && source .env && set +a
-git pull --ff-only origin master
+git switch dev
+git pull --ff-only origin dev
 yarn install --immutable
 yarn db:generate       # required before build after Prisma schema changes
 yarn db:deploy         # run every deploy; applies only pending migrations

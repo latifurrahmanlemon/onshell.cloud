@@ -1,13 +1,11 @@
 name: CI
 
-# The default branch is `master`. While this said `main` the workflow matched
-# nothing and CI never ran once — which is how a migration that only works on a
-# case-insensitive MySQL reached production.
+# Active development targets dev. Keep checks on master for existing integrations.
 on:
   push:
-    branches: [master]
+    branches: [dev, master]
   pull_request:
-    branches: [master]
+    branches: [dev, master]
 
 jobs:
   validate:

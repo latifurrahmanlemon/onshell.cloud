@@ -88,6 +88,9 @@ yarn db:backup
 
 ## Deploy Checklist
 
+The active development branch is `dev`. Verify the checkout before updating;
+the remote repository's default branch may still point to `master`.
+
 Run from the project root as the deployment user. Back up MySQL before applying
 migrations, and stop if any command fails; do not reload services after a failed build.
 
@@ -95,7 +98,8 @@ migrations, and stop if any command fails; do not reload services after a failed
 cd /home/onshell/htdocs/onshell.cloud
 set -a && source .env && set +a
 
-git pull --ff-only origin master
+git switch dev
+git pull --ff-only origin dev
 yarn install --immutable
 yarn db:generate   # regenerate Prisma Client from the checked-out schema
 yarn db:deploy     # apply pending production migrations; safe to run every deploy

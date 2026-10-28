@@ -89,7 +89,8 @@ updated together. Migration `20261028090000_community_campaign` adds the marker 
 ```bash
 cd /home/onshell/htdocs/onshell.cloud
 set -a && source .env && set +a
-git pull --ff-only origin master &&
+git switch dev &&
+git pull --ff-only origin dev &&
 yarn install --immutable &&
 yarn db:generate &&
 yarn db:deploy &&
