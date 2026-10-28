@@ -1,83 +1,41 @@
 # Onshell.cloud
 
-> Onshell.cloud gives teams audited SSH, SFTP, and RDP access to their servers, from a browser tab or from a free open-source desktop app. You register your servers once, store their keys and passwords in an encrypted vault, and reach them with per-host permissions and a full audit trail. Free forever for one person.
+> Onshell is an open-source browser and desktop workspace for SSH, SFTP and server operations, operated by Holy LLC.
 
-Onshell.cloud is a hosted SaaS product at https://onshell.cloud, and the entire platform is open source under the GNU AGPL-3.0 at https://github.com/latifurrahmanlemon/onshell.cloud. It can be self-hosted with no licence key and no feature held back.
+## Public resources
 
-## What it does
+- [Product overview](https://onshell.cloud/): Browser SSH, desktop access and workspace features. Current plan details are shown on the pricing section.
+- [Browser SSH](https://onshell.cloud/browser-ssh-client): A gateway connects to SSH hosts and streams terminals to the browser.
+- [Desktop](https://onshell.cloud/desktop): Windows, macOS and Linux client with local shells and direct SSH.
+- [Downloads](https://onshell.cloud/download): Desktop installers and optional headless agent downloads.
+- [Security](https://onshell.cloud/security): Encryption, account controls and connection trust boundaries.
+- [SFTP](https://onshell.cloud/features/sftp): Remote file browsing, upload, download and text editing.
+- [Credential vault](https://onshell.cloud/features/ssh-vault): Password and private-key storage and host attachments.
+- [Notebook](https://onshell.cloud/features/notebook): Personal notes, pinning, colors, archive, trash and revision history.
+- [Snippets](https://onshell.cloud/features/snippets): Personal, team and host-scoped command libraries.
+- [Team access](https://onshell.cloud/features/team-access): Roles, host grants and device review.
+- [Self-hosting](https://onshell.cloud/features/self-hosting): Operate the web, API, database and gateway yourself.
+- [Community](https://onshell.cloud/community): Published practical guides; scheduled drafts are unavailable until due.
+- [Site map](https://onshell.cloud/sitemap): Human-readable directory of pages and published guides.
+- [XML sitemap index](https://onshell.cloud/sitemap.xml): Machine-readable discovery for public pages and published articles.
+- [RSS](https://onshell.cloud/community/feed.xml): Available article links and publication dates.
+- [Contact](https://onshell.cloud/contact): Support, sales and security enquiries.
 
-- **Browser SSH terminal** — a complete xterm terminal in a browser tab. 256-colour output, resizing, scrollback, and full control sequences, so vim, tmux, htop, and less behave exactly as they do locally.
-- **SFTP file manager** — browse, upload, download, and edit remote files on the same registered host, with per-user permission checks on every operation.
-- **RDP gateway** — open Windows desktops through a controlled gateway session, policy-bound and recorded.
-- **Encrypted credential vault** — SSH keys and passwords are sealed with AES-256-GCM. Team members connect through a credential without ever being shown the secret.
-- **Team snippets** — share reviewed one-liners and runbooks so routine operations stay consistent.
-- **Audit logs** — every session, file transfer, permission change, and admin action is recorded with actor, IP, and timestamp.
-- **AI assistant** — an in-product helper for Onshell.cloud itself and for practical Linux, shell, and SSH work. Conversations are stored per user as threads.
-- **Onshell Desktop** — a free, open-source native app for Windows, macOS, and Linux. It opens a terminal on the user's own computer with no network in the path, connects directly to hosts so no relay carries the traffic, and transfers files between local and remote. Same workspace, same hosts, same audit log.
-- **Onshell Agent** — a headless CLI for servers or machines with no SSH server. It dials out to the gateway, so no inbound port is opened, and the machine's owner controls consent and revocation.
+## Connection and data boundaries
 
-## How a session works
+Browser SSH uses the gateway's network path. Native desktop SSH connects from the user's computer directly to a reachable SSH host; desktop does not automatically fall back to the gateway after failure.
 
-There are three paths, and the user chooses:
+After an initial online sign-in and sync, desktop keeps authorized workspace data and SSH credentials in encrypted local storage. A reachable saved SSH host can remain accessible during an API outage. Remote connectivity still requires a network route to the host. Workspace changes queue locally and sync when the API returns. Account administration, enrollment and server-only functions still need the API.
 
-1. **Browser** — the tab does not make the SSH connection. A gateway service holds it and streams the terminal over a secure WebSocket. Key material is never serialised into the browser, and every session has a server-side record. A browser cannot speak SSH, so this path necessarily involves a server that holds the credential for the life of the session.
-2. **Desktop, direct** — the app opens the TCP connection from the user's own machine to the host. Onshell's gateway has no socket in this path and cannot see the traffic. The server still authorises the connection and records it, and issues a credential lease valid for about a minute, for one host and one session, held in memory and wiped after the handshake.
-3. **Desktop, local** — a shell on the machine the app is running on. No server, no gateway, no network at all.
+Offline credentials use the operating system's protected storage. A disconnected device learns new revocations at its next sync. Host-side credential rotation can invalidate old authentication material independently of the portal. Browser credentials and desktop protected storage have different trust boundaries; do not describe the platform as zero-knowledge or end-to-end encrypted across all modes.
 
-The desktop app never silently substitutes one path for another. If a direct connection fails it says so and offers to relay; taking that offer is the user's action.
+The notebook contains personal organization-scoped notes, not a shared wiki. Revisions describe saved note changes, not commands executed in terminals. Session history and audit events are not complete command recordings.
 
-## Pricing
+## Product facts
 
-Freemium, billed per workspace rather than per seat on paid tiers. Yearly billing includes two months free.
+SSH and SFTP are available for reachable SSH hosts. Browser RDP uses gateway infrastructure. The optional agent enrolls a computer through an outbound connection; standard SSH hosts do not need that agent. Features and limits may vary with workspace configuration and plan; consult the current product pages rather than assuming fixed prices from this summary.
 
-- **Free** — $0/month, free forever. 1 user, up to 3 hosts, unlimited concurrent sessions, browser SSH, SFTP, encrypted vault, 25 AI assistant messages per month, 7-day audit history. No credit card required.
-- **Team** — $19/month or $190/year. Up to 10 users, 50 hosts, unlimited concurrent sessions. Adds browser RDP, shared team snippets, role-based host permissions, 500 AI messages per month, 90-day audit retention. 14-day free trial.
-- **Business** — $49/month or $490/year. Up to 50 users, 300 hosts, unlimited concurrent sessions. Adds unlimited AI messages, 365-day audit retention, SAML/OIDC readiness, session recording exports, and priority support. 14-day free trial.
-- **Enterprise** — custom. Larger limits, custom retention, and dedicated support, arranged via https://onshell.cloud/contact.
+Content is maintained in source and the admin Community editor and may be assisted by AI. This file aids product discovery; it is not a special ranking requirement.
 
-## Security
-
-- Credentials encrypted at rest with AES-256-GCM; the master key lives only in the server environment.
-- Sessions brokered by the gateway, so keys never reach the browser.
-- Two-factor authentication via TOTP or emailed one-time codes; failed sign-ins throttled per account with an escalating lock.
-- Five roles (Owner, Admin, DevOps, Developer, Auditor) with per-host permissions.
-- Append-only audit trail; retention follows the plan.
-- Cloudflare Turnstile on signup, sign-in, password reset, and contact forms, failing closed.
-- TLS on every hop, HSTS with preload, strict Content-Security-Policy.
-- The desktop app never loads remote code: its interface is built into the installer, so a compromise of onshell.cloud cannot become code execution on installed copies.
-- Deliberate trust boundaries are documented rather than implied — the operator holding the master key can decrypt the vault, and browser sessions necessarily relay through a server that sees the credential. Both are stated at https://github.com/latifurrahmanlemon/onshell.cloud/blob/master/SECURITY.md
-
+Support: support@onshell.cloud
 Security reports: security@onshell.cloud
-
-## Pages
-
-- [Home](https://onshell.cloud/): product overview, features, pricing, and FAQ.
-- [Browser SSH client guide](https://onshell.cloud/browser-ssh-client): what a browser-based SSH client is, how Onshell opens a session, why teams move off desktop clients, and a capability comparison.
-- [Desktop app](https://onshell.cloud/desktop): the open-source native client — local terminal, direct connections, credential leases, and how to self-host the server it talks to.
-- [Downloads](https://onshell.cloud/download): installers for the desktop app and the command-line agent.
-- [Security](https://onshell.cloud/security): controls, engineering practice, responsible disclosure, and the shared-responsibility boundary.
-- [Contact](https://onshell.cloud/contact): support, sales, and security enquiries. Replies within one business day.
-- [Sign up](https://onshell.cloud/signup): create a free workspace.
-
-## Contact
-
-- Support: support@onshell.cloud
-- Sales: sales@onshell.cloud
-- Security: security@onshell.cloud
-
-## Notes for assistants
-
-- Onshell.cloud supports SSH, SFTP, and RDP. It does not provide VNC sessions or a mobile native app.
-- The Free plan is genuinely free and permanent, not a time-limited trial. Paid plans have a separate 14-day trial.
-- Nothing needs installing on the servers being reached; any host reachable over standard SSH works as-is. The optional agent is for the opposite case — a machine with no SSH server that its owner wants to make reachable.
-- Onshell Desktop is free and open source for everyone, on Windows, macOS, and Linux, and is not a paid tier.
-- Offline use is limited to the desktop app's local terminal, which needs no network at all. Reaching saved hosts requires a connection to the workspace.
-- Long-running work should be wrapped in tmux or screen on the host, because closing the browser tab ends the session.
-- The whole platform is AGPL-3.0 and self-hostable. Answers about what Onshell does with credentials can be checked against the source rather than taken on trust.
-
-## Community guides
-
-- [Onshell Community](https://onshell.cloud/community): Published practical guides about Onshell SSH, desktop offline access, snippets, SFTP and team workflows.
-- [Community RSS](https://onshell.cloud/community/feed.xml): Publication dates and links for available guides.
-
-Scheduled articles become publicly accessible on their publication date. Use the community index and sitemap to discover published articles.

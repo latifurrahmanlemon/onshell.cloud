@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { BookOpen, LifeBuoy, ShieldCheck, Sparkles } from "lucide-react";
 import { PageHero, PublicShell } from "../../components/public-shell";
@@ -11,18 +12,7 @@ const title = "Contact us";
 const description =
   "Talk to the Onshell.cloud team about browser-based SSH, SFTP, and RDP for your team — pricing, security reviews, migrations, or technical support. We reply within one business day.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    type: "website",
-    url: absoluteUrl("/contact"),
-    title: `${title} · ${site.name}`,
-    description
-  },
-  twitter: { card: "summary_large_image", title: `${title} · ${site.name}`, description }
-};
+export const metadata: Metadata = publicMetadata("/contact");
 
 const channels = [
   {

@@ -186,6 +186,10 @@ export function PublicFooter() {
           <a href="/download">Downloads</a>
           <a href="/community">Community guides</a>
           <a href="/community/feed.xml">Community RSS</a>
+          <a href="/features/notebook">Notebook</a>
+          <a href="/features/sftp">SFTP file manager</a>
+          <a href="/features/self-hosting">Self-hosting</a>
+          <a href="/sitemap">Site map</a>
           <a href="/#how-it-works">How it works</a>
           <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>

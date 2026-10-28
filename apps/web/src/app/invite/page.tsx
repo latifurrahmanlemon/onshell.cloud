@@ -1,3 +1,4 @@
+import { privateMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { InviteFlow } from "./invite-flow";
 
@@ -16,11 +17,7 @@ const description =
  * root layout opts the whole site into indexing, so the override has to be
  * explicit.
  */
-export const metadata: Metadata = {
-  title,
-  description,
-  robots: { index: false, follow: false, nocache: true }
-};
+export const metadata: Metadata = privateMetadata("Accept your invitation");
 
 export default function InvitePage() {
   return <InviteFlow />;

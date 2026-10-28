@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { Coffee, HeartHandshake, ShieldCheck } from "lucide-react";
 import { PageHero, PublicShell } from "../../components/public-shell";
@@ -10,22 +11,7 @@ const title = "Support Onshell";
 const description =
   "Make a one-time contribution to Onshell.cloud and help fund its open-source SSH, SFTP, RDP, and desktop development.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/donate" },
-  openGraph: {
-    type: "website",
-    url: absoluteUrl("/donate"),
-    title: `${title} · ${site.name}`,
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} · ${site.name}`,
-    description,
-  },
-};
+export const metadata: Metadata = publicMetadata("/donate");
 
 export default async function DonatePage({
   searchParams,

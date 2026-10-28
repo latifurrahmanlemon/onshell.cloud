@@ -1,3 +1,4 @@
+import { privateMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { ConsoleApp } from "./console-app";
 
@@ -11,10 +12,7 @@ import { ConsoleApp } from "./console-app";
  * The route is a server component only to carry this metadata — the console
  * itself is console-app.tsx, a client component, which cannot export any.
  */
-export const metadata: Metadata = {
-  title: "Console",
-  robots: { index: false, follow: false, nocache: true }
-};
+export const metadata: Metadata = privateMetadata("Console");
 
 export default function ConsolePage() {
   return <ConsoleApp />;

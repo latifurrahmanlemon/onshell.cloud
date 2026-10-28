@@ -1,3 +1,4 @@
+import { privateMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { AdminApp } from "./admin-app";
 
@@ -10,10 +11,7 @@ import { AdminApp } from "./admin-app";
  * The route is a server component only to carry this metadata — the admin UI is
  * admin-app.tsx, a client component, which cannot export any.
  */
-export const metadata: Metadata = {
-  title: "Admin",
-  robots: { index: false, follow: false, nocache: true }
-};
+export const metadata: Metadata = privateMetadata("Admin");
 
 export default function AdminPage() {
   return <AdminApp />;

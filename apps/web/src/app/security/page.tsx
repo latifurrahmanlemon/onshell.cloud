@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { Bot, Eye, FileLock2, KeyRound, Lock, Network, ScrollText, ShieldCheck, UserCheck } from "lucide-react";
 import { PageHero, PublicShell } from "../../components/public-shell";
@@ -10,18 +11,7 @@ const title = "Security";
 const description =
   "How Onshell.cloud protects your servers: AES-256-GCM credential encryption, brokered sessions so keys never reach the browser, two-factor authentication, role-based per-host permissions, bot protection, and an append-only audit trail.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/security" },
-  openGraph: {
-    type: "website",
-    url: absoluteUrl("/security"),
-    title: `${title} · ${site.name}`,
-    description
-  },
-  twitter: { card: "summary_large_image", title: `${title} · ${site.name}`, description }
-};
+export const metadata: Metadata = publicMetadata("/security");
 
 const controls = [
   {
@@ -32,7 +22,7 @@ const controls = [
   {
     icon: Network,
     title: "Sessions are brokered, not proxied to you",
-    text: "The gateway holds the SSH connection and streams only terminal output to your tab. Private key material is never serialised into the browser, so a compromised laptop cannot exfiltrate it."
+    text: "The gateway holds the SSH connection and streams only terminal output to your tab. Private key material is not sent to the browser. A compromised browser can still act with the signed-in account’s permissions, so protect sessions and use least privilege."
   },
   {
     icon: UserCheck,

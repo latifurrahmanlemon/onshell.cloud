@@ -1,10 +1,11 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { PageHero, PublicShell } from "../../components/public-shell";
 import { site } from "../../lib/site";
 import "../home.css";
 import "../legal.css";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: `How ${site.legalName} handles information for ${site.name}.` };
+export const metadata: Metadata = publicMetadata("/privacy");
 
 export default function PrivacyPage() {
   return <PublicShell>

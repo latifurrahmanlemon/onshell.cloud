@@ -1144,3 +1144,11 @@ model CommunityPost {
   @@index([status, publishedAt])
   @@index([category])
 }
+
+/// One-time content imports; prevents redeploys from overwriting edits or restoring deleted posts.
+model CommunityCampaign {
+  id         String   @id
+  startAt    DateTime
+  postCount  Int
+  importedAt DateTime @default(now())
+}

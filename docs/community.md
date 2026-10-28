@@ -1,5 +1,13 @@
 # Community administration
 
+The additional October campaign contains 100 guides, two daily at 09:00 and
+21:00 Bangladesh time. Apply its migration, preview with
+`yarn community:seed --dry-run`, then import once with `yarn community:seed --apply`.
+Its planned start is 29 October 2026; a late first import starts the following
+morning. A campaign marker preserves admin edits and deletions on reruns. Original
+guides are untouched. See [seo.md](seo.md) for the source JSON, schedule, complete
+deployment steps, sitemap URLs and keyword mapping.
+
 Manage content in **Admin > Community** using a platform administrator account.
 Organization administrators and regular members cannot read drafts or change
 community content. All create, update and delete actions are audit-logged.

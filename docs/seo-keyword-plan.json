@@ -1,0 +1,1015 @@
+{
+  "researchDate": "2026-10-28",
+  "market": "English-language international audience",
+  "method": "Search-result intent inspection and repository feature verification. No Search Console or Keyword Planner volume dataset is connected. Priorities are editorial judgments, not volume rankings.",
+  "sources": [
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+  ],
+  "clusters": [
+    {
+      "topic": "Browser SSH",
+      "queryCandidates": [
+        "browser SSH client",
+        "web SSH client",
+        "online SSH client"
+      ],
+      "primaryPage": "/browser-ssh-client",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "Desktop",
+      "queryCandidates": [
+        "SSH client for Windows",
+        "SSH client for Mac",
+        "Linux SSH client",
+        "offline SSH client"
+      ],
+      "primaryPage": "/desktop",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "SSH troubleshooting",
+      "queryCandidates": [
+        "SSH connection refused",
+        "SSH connection timed out",
+        "permission denied publickey"
+      ],
+      "primaryPage": "/community",
+      "priority": "Supporting practical intent"
+    },
+    {
+      "topic": "SFTP",
+      "queryCandidates": [
+        "SFTP client",
+        "SFTP file manager",
+        "SFTP permission denied"
+      ],
+      "primaryPage": "/features/sftp",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "Security",
+      "queryCandidates": [
+        "SSH key manager",
+        "SSH credential vault",
+        "SSH credential rotation"
+      ],
+      "primaryPage": "/features/ssh-vault",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "Team access",
+      "queryCandidates": [
+        "team SSH access",
+        "SSH host manager",
+        "SSH access review"
+      ],
+      "primaryPage": "/features/team-access",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "Snippets",
+      "queryCandidates": [
+        "SSH command snippets",
+        "SSH command templates",
+        "Linux health check commands"
+      ],
+      "primaryPage": "/features/snippets",
+      "priority": "Supporting practical intent"
+    },
+    {
+      "topic": "Notebook",
+      "queryCandidates": [
+        "DevOps notebook",
+        "note version history",
+        "server runbook template"
+      ],
+      "primaryPage": "/features/notebook",
+      "priority": "Supporting practical intent"
+    },
+    {
+      "topic": "Self-hosting",
+      "queryCandidates": [
+        "self hosted SSH manager",
+        "web SSH gateway",
+        "Prisma migrate deploy"
+      ],
+      "primaryPage": "/features/self-hosting",
+      "priority": "Primary product intent"
+    },
+    {
+      "topic": "Workflows",
+      "queryCandidates": [
+        "SSH maintenance checklist",
+        "AI SSH troubleshooting",
+        "DevOps incident handoff"
+      ],
+      "primaryPage": "/community",
+      "priority": "Supporting practical intent"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "web-ssh-on-a-borrowed-computer",
+      "title": "Web SSH on a borrowed computer: a session checklist",
+      "primaryKeyword": "web SSH client",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/web-ssh-on-a-borrowed-computer",
+      "publicationDay": 1,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "browser-ssh-gateway-network-path",
+      "title": "Browser SSH gateway reachability: test the right network",
+      "primaryKeyword": "browser SSH gateway",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/browser-ssh-gateway-network-path",
+      "publicationDay": 1,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "online-ssh-client-without-exposing-keys",
+      "title": "Online SSH clients: where your private key is used",
+      "primaryKeyword": "online SSH client",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/online-ssh-client-without-exposing-keys",
+      "publicationDay": 2,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-terminal-in-chrome-edge-firefox",
+      "title": "SSH in Chrome, Edge or Firefox: what the browser handles",
+      "primaryKeyword": "SSH in browser",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/ssh-terminal-in-chrome-edge-firefox",
+      "publicationDay": 2,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "web-terminal-long-running-jobs-tmux",
+      "title": "Keep long-running SSH work recoverable with tmux",
+      "primaryKeyword": "SSH tmux session",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/web-terminal-long-running-jobs-tmux",
+      "publicationDay": 3,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "browser-ssh-proxy-websocket-errors",
+      "title": "Web terminal behind a proxy: diagnose WebSocket failures",
+      "primaryKeyword": "web terminal WebSocket",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/browser-ssh-proxy-websocket-errors",
+      "publicationDay": 3,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "browser-ssh-on-mobile-checklist",
+      "title": "Browser SSH on mobile: prepare a focused maintenance session",
+      "primaryKeyword": "mobile browser SSH",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/browser-ssh-on-mobile-checklist",
+      "publicationDay": 4,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "browser-ssh-versus-jump-host",
+      "title": "Browser SSH gateway and jump host: compare the boundaries",
+      "primaryKeyword": "browser SSH jump host",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/browser-ssh-versus-jump-host",
+      "publicationDay": 4,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "web-ssh-hostname-versus-ip",
+      "title": "SSH hostname or IP address: choose a stable saved destination",
+      "primaryKeyword": "SSH hostname vs IP address",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/web-ssh-hostname-versus-ip",
+      "publicationDay": 5,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "shared-host-registry-with-personal-favorites",
+      "title": "A shared SSH host registry with personal favorites",
+      "primaryKeyword": "SSH host manager",
+      "category": "Browser SSH",
+      "url": "https://onshell.cloud/community/shared-host-registry-with-personal-favorites",
+      "publicationDay": 5,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "windows-ssh-client-local-powershell",
+      "title": "Windows SSH workflow: PowerShell beside a remote terminal",
+      "primaryKeyword": "SSH client for Windows",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/windows-ssh-client-local-powershell",
+      "publicationDay": 6,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "mac-ssh-client-vpn-and-keychain",
+      "title": "Mac SSH client setup: VPN routes and protected local storage",
+      "primaryKeyword": "SSH client for Mac",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/mac-ssh-client-vpn-and-keychain",
+      "publicationDay": 6,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "linux-desktop-ssh-keyring-requirement",
+      "title": "Linux desktop SSH: why a real keyring matters",
+      "primaryKeyword": "Linux SSH client keyring",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/linux-desktop-ssh-keyring-requirement",
+      "publicationDay": 7,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "direct-ssh-through-corporate-vpn",
+      "title": "Direct SSH through a VPN: trace the desktop route",
+      "primaryKeyword": "SSH client VPN",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/direct-ssh-through-corporate-vpn",
+      "publicationDay": 7,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "desktop-offline-readiness-drill",
+      "title": "Run an offline SSH readiness drill before maintenance",
+      "primaryKeyword": "offline SSH client",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/desktop-offline-readiness-drill",
+      "publicationDay": 8,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "desktop-sync-queue-versus-live-terminal",
+      "title": "Desktop sync queue and SSH: separate two kinds of connection",
+      "primaryKeyword": "desktop SSH sync",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/desktop-sync-queue-versus-live-terminal",
+      "publicationDay": 8,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "desktop-signout-versus-close-offline-data",
+      "title": "Closing desktop versus signing out: preserve pending work",
+      "primaryKeyword": "offline SSH sign out",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/desktop-signout-versus-close-offline-data",
+      "publicationDay": 9,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-tabs-name-ip-production-context",
+      "title": "SSH tab titles: use names and addresses to avoid the wrong host",
+      "primaryKeyword": "SSH terminal tabs",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/ssh-tabs-name-ip-production-context",
+      "publicationDay": 9,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "desktop-copy-output-for-support",
+      "title": "Copy SSH output for support without losing command context",
+      "primaryKeyword": "copy SSH terminal output",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/desktop-copy-output-for-support",
+      "publicationDay": 10,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "desktop-upgrade-with-offline-queue",
+      "title": "Upgrade an SSH desktop client with pending offline edits",
+      "primaryKeyword": "SSH desktop app update",
+      "category": "Desktop",
+      "url": "https://onshell.cloud/community/desktop-upgrade-with-offline-queue",
+      "publicationDay": 10,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-connection-refused-first-checks",
+      "title": "SSH connection refused: check the listener before the password",
+      "primaryKeyword": "SSH connection refused",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-connection-refused-first-checks",
+      "publicationDay": 11,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-timeout-route-dns-firewall",
+      "title": "SSH connection timed out: trace routing and dropped traffic",
+      "primaryKeyword": "SSH connection timed out",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-timeout-route-dns-firewall",
+      "publicationDay": 11,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-publickey-error-username-and-key",
+      "title": "Permission denied publickey: check username and key together",
+      "primaryKeyword": "SSH permission denied publickey",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-publickey-error-username-and-key",
+      "publicationDay": 12,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-password-authentication-rejected",
+      "title": "SSH password authentication failed: distinguish policy from typing",
+      "primaryKeyword": "SSH authentication failed",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-password-authentication-rejected",
+      "publicationDay": 12,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-dns-name-not-found",
+      "title": "SSH host not found: resolve the name from the right machine",
+      "primaryKeyword": "SSH could not resolve hostname",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-dns-name-not-found",
+      "publicationDay": 13,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-disconnect-after-idle",
+      "title": "SSH disconnects after idle time: measure before changing settings",
+      "primaryKeyword": "SSH idle timeout",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-disconnect-after-idle",
+      "publicationDay": 13,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-host-key-warning-rebuild",
+      "title": "SSH host identity changed after a rebuild: verify before trusting",
+      "primaryKeyword": "SSH host key changed",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-host-key-warning-rebuild",
+      "publicationDay": 14,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-works-cli-not-desktop",
+      "title": "SSH works in a command line but not the saved app host",
+      "primaryKeyword": "SSH client connection problem",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-works-cli-not-desktop",
+      "publicationDay": 14,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-works-ssh-shell-fails",
+      "title": "SFTP works but the SSH shell fails: inspect account restrictions",
+      "primaryKeyword": "SFTP works SSH fails",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/sftp-works-ssh-shell-fails",
+      "publicationDay": 15,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-error-report-support-template",
+      "title": "Write an SSH failure report that support can investigate",
+      "primaryKeyword": "SSH troubleshooting checklist",
+      "category": "SSH troubleshooting",
+      "url": "https://onshell.cloud/community/ssh-error-report-support-template",
+      "publicationDay": 15,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-upload-permission-denied",
+      "title": "SFTP upload permission denied: check the destination account",
+      "primaryKeyword": "SFTP permission denied",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-upload-permission-denied",
+      "publicationDay": 16,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "sftp-versus-ftp-for-server-files",
+      "title": "SFTP versus FTP: choose the protocol your host actually serves",
+      "primaryKeyword": "SFTP vs FTP",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-versus-ftp-for-server-files",
+      "publicationDay": 16,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-edit-config-with-recovery-copy",
+      "title": "Edit a remote configuration over SFTP with a recovery copy",
+      "primaryKeyword": "edit remote files SFTP",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-edit-config-with-recovery-copy",
+      "publicationDay": 17,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "sftp-local-remote-directory-confusion",
+      "title": "Local and remote SFTP paths: avoid the wrong destination",
+      "primaryKeyword": "SFTP local remote folders",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-local-remote-directory-confusion",
+      "publicationDay": 17,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-large-transfer-recovery",
+      "title": "Interrupted SFTP transfers: verify before retrying a large file",
+      "primaryKeyword": "SFTP transfer interrupted",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-large-transfer-recovery",
+      "publicationDay": 18,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "sftp-directory-listing-empty",
+      "title": "SFTP directory looks empty: check paths and restrictions",
+      "primaryKeyword": "SFTP directory listing",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-directory-listing-empty",
+      "publicationDay": 18,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-file-ownership-after-upload",
+      "title": "File ownership after SFTP upload: check what the service needs",
+      "primaryKeyword": "SFTP file ownership",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-file-ownership-after-upload",
+      "publicationDay": 19,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "sftp-line-endings-config-files",
+      "title": "SFTP text editing across Windows and Linux: inspect line endings",
+      "primaryKeyword": "SFTP text file editing",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-line-endings-config-files",
+      "publicationDay": 19,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "sftp-and-terminal-same-maintenance-workflow",
+      "title": "Combine SFTP and SSH for a verifiable configuration change",
+      "primaryKeyword": "SSH and SFTP client",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-and-terminal-same-maintenance-workflow",
+      "publicationDay": 20,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "sftp-download-diagnostic-files-safely",
+      "title": "Download diagnostic files over SFTP with a data-handling plan",
+      "primaryKeyword": "SFTP download files",
+      "category": "SFTP",
+      "url": "https://onshell.cloud/community/sftp-download-diagnostic-files-safely",
+      "publicationDay": 20,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-key-passphrase-versus-account-password",
+      "title": "SSH key passphrase and account password: keep the roles distinct",
+      "primaryKeyword": "SSH key passphrase",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/ssh-key-passphrase-versus-account-password",
+      "publicationDay": 21,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-public-key-private-key-explained",
+      "title": "Public and private SSH keys: place the right material on each side",
+      "primaryKeyword": "SSH public key vs private key",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/ssh-public-key-private-key-explained",
+      "publicationDay": 21,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "credential-labels-without-secret-leaks",
+      "title": "Name SSH credentials without leaking secret information",
+      "primaryKeyword": "SSH credential manager",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/credential-labels-without-secret-leaks",
+      "publicationDay": 22,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "two-factor-login-versus-ssh-authentication",
+      "title": "Two-factor sign-in and SSH authentication protect different steps",
+      "primaryKeyword": "SSH two factor authentication",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/two-factor-login-versus-ssh-authentication",
+      "publicationDay": 22,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "desktop-offline-access-revocation-window",
+      "title": "Offline SSH access and revocation: understand the sync window",
+      "primaryKeyword": "offline SSH security",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/desktop-offline-access-revocation-window",
+      "publicationDay": 23,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "least-privilege-sftp-service-account",
+      "title": "Choose a least-privilege account for SSH and SFTP work",
+      "primaryKeyword": "SSH least privilege",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/least-privilege-sftp-service-account",
+      "publicationDay": 23,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-vault-backup-master-key",
+      "title": "Back up an encrypted SSH vault with its recovery dependency",
+      "primaryKeyword": "SSH vault backup",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/ssh-vault-backup-master-key",
+      "publicationDay": 24,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "secrets-in-terminal-output-review",
+      "title": "Terminal output can contain secrets: review before sharing",
+      "primaryKeyword": "SSH terminal security",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/secrets-in-terminal-output-review",
+      "publicationDay": 24,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-credential-reuse-blast-radius",
+      "title": "SSH credential reuse: map the impact before rotating",
+      "primaryKeyword": "SSH credential rotation",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/ssh-credential-reuse-blast-radius",
+      "publicationDay": 25,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "account-session-theft-versus-key-exposure",
+      "title": "Account session theft and SSH key exposure: different responses",
+      "primaryKeyword": "SSH account security",
+      "category": "Security",
+      "url": "https://onshell.cloud/community/account-session-theft-versus-key-exposure",
+      "publicationDay": 25,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-onboarding-first-staging-host",
+      "title": "Onboard a teammate with one staging SSH host first",
+      "primaryKeyword": "team SSH onboarding",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-onboarding-first-staging-host",
+      "publicationDay": 26,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-offboarding-host-and-device-review",
+      "title": "SSH offboarding: review memberships, devices and remote accounts",
+      "primaryKeyword": "SSH access offboarding",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-offboarding-host-and-device-review",
+      "publicationDay": 26,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "production-staging-host-tags",
+      "title": "Separate production and staging hosts with readable tags",
+      "primaryKeyword": "SSH host tags",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/production-staging-host-tags",
+      "publicationDay": 27,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-workspace-switching-context",
+      "title": "Switch Onshell organizations without mixing server context",
+      "primaryKeyword": "SSH workspace management",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-workspace-switching-context",
+      "publicationDay": 27,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "host-favorites-access-review",
+      "title": "Use SSH favorites without bypassing host access review",
+      "primaryKeyword": "favorite SSH hosts",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/host-favorites-access-review",
+      "publicationDay": 28,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-host-import-review-before-connecting",
+      "title": "Review imported SSH hosts before opening production sessions",
+      "primaryKeyword": "import SSH hosts",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-host-import-review-before-connecting",
+      "publicationDay": 28,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-session-history-versus-command-recording",
+      "title": "SSH session history is not a complete command recording",
+      "primaryKeyword": "SSH audit logs",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-session-history-versus-command-recording",
+      "publicationDay": 29,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ssh-device-enrollment-inventory",
+      "title": "Review enrolled SSH desktop devices as part of access management",
+      "primaryKeyword": "SSH device management",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/ssh-device-enrollment-inventory",
+      "publicationDay": 29,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "server-retirement-saved-host-checklist",
+      "title": "Retire a server without leaving stale SSH shortcuts",
+      "primaryKeyword": "SSH host inventory cleanup",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/server-retirement-saved-host-checklist",
+      "publicationDay": 30,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "team-ssh-access-review-meeting",
+      "title": "Run a focused team SSH access review",
+      "primaryKeyword": "SSH access review",
+      "category": "Team access",
+      "url": "https://onshell.cloud/community/team-ssh-access-review-meeting",
+      "publicationDay": 30,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "personal-team-host-snippet-scopes",
+      "title": "Personal, team or host snippets: choose the right scope",
+      "primaryKeyword": "SSH command snippets",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/personal-team-host-snippet-scopes",
+      "publicationDay": 31,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "snippet-order-numbers-maintenance-library",
+      "title": "Order SSH snippets around an actual maintenance sequence",
+      "primaryKeyword": "SSH snippet order",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/snippet-order-numbers-maintenance-library",
+      "publicationDay": 31,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ssh-snippets-no-embedded-passwords",
+      "title": "Keep passwords out of SSH command snippets",
+      "primaryKeyword": "secure SSH snippets",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/ssh-snippets-no-embedded-passwords",
+      "publicationDay": 32,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "snippet-placeholders-before-execution",
+      "title": "Command placeholders: review values before sending a snippet",
+      "primaryKeyword": "SSH command templates",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/snippet-placeholders-before-execution",
+      "publicationDay": 32,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "terminal-focus-after-snippet-click",
+      "title": "After clicking a snippet, verify terminal focus and input",
+      "primaryKeyword": "SSH terminal keyboard focus",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/terminal-focus-after-snippet-click",
+      "publicationDay": 33,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "read-only-linux-health-check-snippets",
+      "title": "Build read-only Linux health-check snippets with clear limits",
+      "primaryKeyword": "Linux health check commands",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/read-only-linux-health-check-snippets",
+      "publicationDay": 33,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "terminal-ctrl-c-copy-versus-interrupt",
+      "title": "Ctrl+C in an SSH terminal: copy or interrupt?",
+      "primaryKeyword": "SSH copy paste shortcuts",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/terminal-ctrl-c-copy-versus-interrupt",
+      "publicationDay": 34,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "remote-working-directory-before-command",
+      "title": "Check the remote working directory before running a saved command",
+      "primaryKeyword": "SSH working directory",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/remote-working-directory-before-command",
+      "publicationDay": 34,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "obsolete-snippets-cleanup-review",
+      "title": "Retire obsolete command snippets without losing useful context",
+      "primaryKeyword": "command snippet management",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/obsolete-snippets-cleanup-review",
+      "publicationDay": 35,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "command-output-exit-status-verification",
+      "title": "A command ran: verify its result, not just terminal output",
+      "primaryKeyword": "SSH command exit status",
+      "category": "Snippets",
+      "url": "https://onshell.cloud/community/command-output-exit-status-verification",
+      "publicationDay": 35,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "devops-notebook-first-incident-note",
+      "title": "Start an incident note in the Onshell DevOps notebook",
+      "primaryKeyword": "DevOps notebook",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/devops-notebook-first-incident-note",
+      "publicationDay": 36,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "notebook-version-history-investigation",
+      "title": "Read note version history without treating it as terminal history",
+      "primaryKeyword": "note version history",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-version-history-investigation",
+      "publicationDay": 36,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "pin-color-devops-notes",
+      "title": "Pin and color DevOps notes without creating a second task system",
+      "primaryKeyword": "organize DevOps notes",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/pin-color-devops-notes",
+      "publicationDay": 37,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "archive-trash-notebook-difference",
+      "title": "Archive or trash a server note: choose the intended lifecycle",
+      "primaryKeyword": "archive notes vs delete",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/archive-trash-notebook-difference",
+      "publicationDay": 37,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "private-notebook-versus-team-wiki",
+      "title": "Private DevOps notebook or team wiki: choose the audience",
+      "primaryKeyword": "DevOps notes app",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/private-notebook-versus-team-wiki",
+      "publicationDay": 38,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "notebook-with-tasks-and-snippets",
+      "title": "Notes, tasks and snippets: give each server tool one job",
+      "primaryKeyword": "DevOps workflow notes tasks",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-with-tasks-and-snippets",
+      "publicationDay": 38,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "notebook-sanitized-server-runbook",
+      "title": "Draft a server runbook note that another operator can understand",
+      "primaryKeyword": "server runbook template",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-sanitized-server-runbook",
+      "publicationDay": 39,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "notebook-offline-maintenance-context",
+      "title": "Keep maintenance context available in the offline desktop notebook",
+      "primaryKeyword": "offline DevOps notes",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-offline-maintenance-context",
+      "publicationDay": 39,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "notebook-timestamps-event-timeline",
+      "title": "Build an incident timeline without confusing note edit times",
+      "primaryKeyword": "incident timeline notes",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-timestamps-event-timeline",
+      "publicationDay": 40,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "notebook-cleanup-retention-sensitive-context",
+      "title": "Review old DevOps notes for stale and sensitive context",
+      "primaryKeyword": "DevOps notebook cleanup",
+      "category": "Notebook",
+      "url": "https://onshell.cloud/community/notebook-cleanup-retention-sensitive-context",
+      "publicationDay": 40,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "self-hosted-ssh-deployment-service-map",
+      "title": "Self-hosted SSH deployment: map web, API and gateway first",
+      "primaryKeyword": "self hosted SSH manager",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/self-hosted-ssh-deployment-service-map",
+      "publicationDay": 41,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "prisma-client-generate-versus-migrate-deploy",
+      "title": "Prisma generate and migrate deploy: two different update steps",
+      "primaryKeyword": "Prisma generate migrate deploy",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/prisma-client-generate-versus-migrate-deploy",
+      "publicationDay": 41,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "pm2-build-complete-running-old-code",
+      "title": "PM2 still serves old code after a build: verify the running process",
+      "primaryKeyword": "PM2 deployment update",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/pm2-build-complete-running-old-code",
+      "publicationDay": 42,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "nginx-ssh-websocket-proxy-checklist",
+      "title": "Nginx for a web SSH terminal: verify the gateway route",
+      "primaryKeyword": "Nginx WebSocket SSH proxy",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/nginx-ssh-websocket-proxy-checklist",
+      "publicationDay": 42,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "community-api-internal-url-self-hosted",
+      "title": "Community pages cannot reach the API: check the server-side URL",
+      "primaryKeyword": "Next.js API connection error",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/community-api-internal-url-self-hosted",
+      "publicationDay": 43,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "database-backup-before-onshell-migration",
+      "title": "Back up before an Onshell migration and verify the recovery path",
+      "primaryKeyword": "MySQL migration backup",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/database-backup-before-onshell-migration",
+      "publicationDay": 43,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "self-hosted-ssh-tls-domain-change",
+      "title": "Change an Onshell domain with API and gateway origins in mind",
+      "primaryKeyword": "self hosted SSH domain",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/self-hosted-ssh-tls-domain-change",
+      "publicationDay": 44,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "self-hosted-desktop-api-version-alignment",
+      "title": "Match desktop, API and schema versions during an upgrade",
+      "primaryKeyword": "SSH client server update",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/self-hosted-desktop-api-version-alignment",
+      "publicationDay": 44,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "self-hosted-restore-drill-isolated-environment",
+      "title": "Run an isolated Onshell restore drill before an outage",
+      "primaryKeyword": "self hosted restore test",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/self-hosted-restore-drill-isolated-environment",
+      "publicationDay": 45,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "self-hosted-monitoring-health-vs-user-workflow",
+      "title": "Service health checks versus a working SSH user workflow",
+      "primaryKeyword": "SSH portal monitoring",
+      "category": "Self-hosting",
+      "url": "https://onshell.cloud/community/self-hosted-monitoring-health-vs-user-workflow",
+      "publicationDay": 45,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "personal-server-task-triage",
+      "title": "Triage personal server tasks with an observable next action",
+      "primaryKeyword": "server task management",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/personal-server-task-triage",
+      "publicationDay": 46,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "deployment-checklist-task-versus-server-state",
+      "title": "A deployment task is complete only after the server is verified",
+      "primaryKeyword": "deployment verification checklist",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/deployment-checklist-task-versus-server-state",
+      "publicationDay": 46,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "ai-linux-command-suggestions-review",
+      "title": "Review AI-suggested Linux commands before using them over SSH",
+      "primaryKeyword": "AI Linux command assistant",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/ai-linux-command-suggestions-review",
+      "publicationDay": 47,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "ai-support-prompts-without-ssh-secrets",
+      "title": "Ask an AI assistant about SSH without sharing credentials",
+      "primaryKeyword": "AI SSH troubleshooting",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/ai-support-prompts-without-ssh-secrets",
+      "publicationDay": 47,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "browser-rdp-versus-ssh-host-requirements",
+      "title": "Browser RDP and SSH: verify separate host requirements",
+      "primaryKeyword": "browser RDP SSH",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/browser-rdp-versus-ssh-host-requirements",
+      "publicationDay": 48,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "onshell-agent-or-standard-ssh-host",
+      "title": "Onshell Agent or standard SSH: choose the machine access model",
+      "primaryKeyword": "SSH agent remote access",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/onshell-agent-or-standard-ssh-host",
+      "publicationDay": 48,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "server-incident-handoff-with-clear-evidence",
+      "title": "Hand off a server incident with context another operator can use",
+      "primaryKeyword": "DevOps incident handoff",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/server-incident-handoff-with-clear-evidence",
+      "publicationDay": 49,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "download-correct-ssh-client-build",
+      "title": "Choose the right Onshell desktop build for your computer",
+      "primaryKeyword": "download SSH client",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/download-correct-ssh-client-build",
+      "publicationDay": 49,
+      "bangladeshTime": "21:00"
+    },
+    {
+      "slug": "maintenance-window-ssh-preflight",
+      "title": "SSH maintenance-window preflight: verify before changing anything",
+      "primaryKeyword": "SSH maintenance checklist",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/maintenance-window-ssh-preflight",
+      "publicationDay": 50,
+      "bangladeshTime": "09:00"
+    },
+    {
+      "slug": "build-a-maintainable-onshell-server-workspace",
+      "title": "Build a server workspace that stays understandable as it grows",
+      "primaryKeyword": "SSH workspace best practices",
+      "category": "Workflows",
+      "url": "https://onshell.cloud/community/build-a-maintainable-onshell-server-workspace",
+      "publicationDay": 50,
+      "bangladeshTime": "21:00"
+    }
+  ]
+}

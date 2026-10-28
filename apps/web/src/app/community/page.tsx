@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Rss, Terminal } from "lucide-react";
@@ -18,22 +19,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const query = await searchParams;
   return {
-    title,
-    description,
+    ...publicMetadata("/community"),
     alternates: {
       canonical: "/community",
       types: { "application/rss+xml": "/community/feed.xml" },
     },
     ...(query.q || query.category
-      ? { robots: { index: false, follow: true } }
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: { index: false, follow: true },
+          },
+        }
       : {}),
-    openGraph: {
-      title,
-      description,
-      url: absoluteUrl("/community"),
-      type: "website",
-    },
-    twitter: { card: "summary_large_image", title, description },
   };
 }
 export default async function Community({

@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import {
   AlertTriangle,
@@ -24,22 +25,7 @@ const title = "Download Onshell Desktop and Agent";
 const description =
   "Download Onshell Desktop for Windows, macOS, or Linux, or install the command-line agent on a headless machine. Includes current macOS unnotarized-install instructions.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/download" },
-  openGraph: {
-    type: "website",
-    url: absoluteUrl("/download"),
-    title: `${title} · ${site.name}`,
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} · ${site.name}`,
-    description,
-  },
-};
+export const metadata: Metadata = publicMetadata("/download");
 
 // The manifest changes when a release commit lands, not when the app is built,
 // so the page is rendered per request rather than frozen at build time.

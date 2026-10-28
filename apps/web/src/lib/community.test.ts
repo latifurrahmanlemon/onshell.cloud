@@ -6,7 +6,7 @@ import {
   xmlEscape,
 } from "./community";
 import { GET as feed } from "../app/community/feed.xml/route";
-import sitemap from "../app/sitemap";
+import { GET as sitemap } from "../app/sitemaps/community.xml/route";
 const post = {
   slug: "test-guide",
   title: "A guide",
@@ -48,18 +48,15 @@ it("RSS and sitemap reflect API edits and deletions on the next request", async 
     vi.fn(async () => new Response(JSON.stringify([post]))),
   );
   expect(await (await feed()).text()).toContain("SSH &amp; SFTP");
-  expect(
-    (await sitemap()).find((item) => item.url.endsWith(post.slug))
-      ?.lastModified,
-  ).toBe(post.modifiedAt);
+  const xml = await (await sitemap()).text();
+  expect(xml).toContain(post.slug);
+  expect(xml).toContain(`<lastmod>${post.modifiedAt}</lastmod>`);
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => new Response("[]")),
   );
   expect(await (await feed()).text()).not.toContain("<item>");
-  expect((await sitemap()).some((item) => item.url.endsWith(post.slug))).toBe(
-    false,
-  );
+  expect(await (await sitemap()).text()).not.toContain(post.slug);
 });
 it("escapes JSON-LD and XML", () => {
   expect(xmlEscape('<script>&"')).toBe("&lt;script&gt;&amp;&quot;");

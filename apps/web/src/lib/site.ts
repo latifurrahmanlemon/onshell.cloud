@@ -24,7 +24,7 @@ export const site = {
   domain: new URL(siteUrl).hostname,
   url: siteUrl,
   /** Primary positioning statement — reused in metadata, JSON-LD, and llms.txt. */
-  tagline: "The best browser-based SSH client for teams",
+  tagline: "Browser SSH and desktop server workflows for teams",
   supportEmail: "support@onshell.cloud",
   salesEmail: "sales@onshell.cloud",
   securityEmail: "security@onshell.cloud",

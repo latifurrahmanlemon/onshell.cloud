@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { PageHero, PublicShell } from "../../components/public-shell";
@@ -5,36 +6,11 @@ import { absoluteUrl, site } from "../../lib/site";
 import "../home.css";
 import "./pillar.css";
 
-const title = "Browser-based SSH client — the best web SSH for teams";
+const title = "Browser SSH client for team server access";
 const description =
-  "Onshell.cloud is a browser-based SSH client: open a full xterm terminal in a tab, browse files over SFTP, and launch RDP sessions — with an encrypted credential vault, per-host permissions, and every session audited. No PuTTY, no agents, no shared keys.";
+  "Onshell.cloud is a browser-based SSH client: open a full xterm terminal in a tab, browse files over SFTP, and launch RDP sessions — with an encrypted credential vault, per-host permissions, and every session audited. Standard SSH hosts need no extra Onshell agent.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "browser SSH client",
-    "web SSH client",
-    "best browser based SSH client",
-    "SSH in the browser",
-    "online SSH client",
-    "web based terminal",
-    "SSH client for teams",
-    "PuTTY alternative",
-    "browser SFTP client",
-    "web RDP client",
-    "SSH without installing software",
-    "clientless SSH access"
-  ],
-  alternates: { canonical: "/browser-ssh-client" },
-  openGraph: {
-    type: "article",
-    url: absoluteUrl("/browser-ssh-client"),
-    title: `${title} · ${site.name}`,
-    description
-  },
-  twitter: { card: "summary_large_image", title, description }
-};
+export const metadata: Metadata = publicMetadata("/browser-ssh-client");
 
 /**
  * Pillar sections. Each answers one question a searcher actually types, in the
@@ -47,7 +23,7 @@ const sections = [
     body: [
       "A browser-based SSH client lets you open an interactive shell on a remote server from a normal browser tab — no desktop application, no terminal emulator, and nothing to install on the machine you're sitting at.",
       "Instead of your laptop making the SSH connection, a gateway service does. Your browser holds a secure WebSocket to that gateway; the gateway speaks SSH to the target host and streams the terminal back to you. Because the connection is brokered, the private key never has to sit on the device you're typing on.",
-      "That single architectural difference is what makes browser SSH interesting for teams rather than just convenient for individuals: keys live in one audited place, access is granted and revoked centrally, and every keystroke session has a record."
+      "That single architectural difference is what makes browser SSH interesting for teams rather than just convenient for individuals: keys live in one audited place, access is granted and revoked centrally, and session lifecycle events can be recorded. Those records are not a complete transcript of commands typed in the shell."
     ]
   },
   {
@@ -61,11 +37,11 @@ const sections = [
   },
   {
     id: "why-teams-switch",
-    heading: "Why teams move off desktop SSH clients",
+    heading: "When a shared browser workspace helps",
     body: [
       "Desktop clients scale badly across people. Keys get copied to laptops, `~/.ssh/config` drifts between engineers, offboarding means hunting for which machines held which key, and nobody can answer \"who ran that command on Tuesday?\" without shell history you cannot trust.",
       "Centralising access fixes the whole class of problem at once. Credentials are stored encrypted at rest and injected by the gateway. Permissions are per host and per role, so an auditor can look without touching and a developer reaches staging but not production. Sessions, file transfers, and admin changes are all written to an audit log with retention that matches your plan.",
-      "The practical payoff is onboarding in minutes instead of a day, and offboarding that is one revoked membership rather than a key hunt."
+      "Use the shared inventory to make onboarding repeatable and review access deliberately. Offline desktop credentials need separate consideration during offboarding; host-side credential changes invalidate previously issued material even before a disconnected client syncs."
     ]
   },
   {

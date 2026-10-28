@@ -1,3 +1,4 @@
+import { privateMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { LoginFlow } from "./login-flow";
 
@@ -13,11 +14,7 @@ import { LoginFlow } from "./login-flow";
  * screen lives in login-flow.tsx, which is a client component and therefore
  * cannot export any.
  */
-export const metadata: Metadata = {
-  title: "Sign in",
-  description: "Sign in to your Onshell.cloud account.",
-  robots: { index: false, follow: false, nocache: true }
-};
+export const metadata: Metadata = privateMetadata("Sign in");
 
 export default function LoginPage() {
   return <LoginFlow />;

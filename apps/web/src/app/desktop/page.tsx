@@ -1,3 +1,4 @@
+import { publicMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Check, Download, Minus } from "lucide-react";
 import { PageHero, PublicShell } from "../../components/public-shell";
@@ -9,33 +10,7 @@ const title = "Onshell Desktop — an open-source SSH client that connects direc
 const description =
   "Onshell Desktop is a free, open-source SSH client for Windows, macOS, and Linux. It opens your own machine's terminal with no network in the path, connects straight to your servers so no relay sees the traffic, transfers files between local and remote, and keeps hosts, credentials, and audit logs shared with your team.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "open source SSH client",
-    "desktop SSH client",
-    "SSH client Windows",
-    "SSH client macOS",
-    "SSH client Linux",
-    "Termius alternative",
-    "PuTTY alternative",
-    "MobaXterm alternative",
-    "SSH client with SFTP",
-    "team SSH client",
-    "direct SSH no relay",
-    "self-hosted SSH manager",
-    "AGPL SSH client"
-  ],
-  alternates: { canonical: "/desktop" },
-  openGraph: {
-    type: "article",
-    url: absoluteUrl("/desktop"),
-    title: `${title} · ${site.name}`,
-    description
-  },
-  twitter: { card: "summary_large_image", title, description }
-};
+export const metadata: Metadata = publicMetadata("/desktop");
 
 const downloadUrl = "https://github.com/latifurrahmanlemon/onshell-downloads/releases/latest";
 
@@ -59,9 +34,9 @@ const sections = [
     heading: "Who is on the wire",
     body: [
       "In direct mode, nobody. The app opens the TCP connection from your computer to your server, and Onshell's gateway has no socket in that path — it cannot see the session because it is not part of it.",
-      "What the server still does is decide whether the connection is allowed and record that it happened. Access control and the audit log stay central, which is what makes this a team tool rather than a folder of SSH config files, while the bytes stay between you and your host.",
-      "That also means private hosts work. A machine reachable from your laptop but not from the public internet is unreachable to any browser-based client and completely ordinary to this one.",
-      "When direct is not possible — a host only your gateway can route to, an RDP session, or a machine reached through the Onshell agent — the app offers to relay instead. It offers; it does not switch quietly. A session that stopped being end-to-end without telling you would make the whole promise worthless, so the terminal shows which path it is on."
+      "During online synchronization the API checks access and supplies authorized offline credentials. Later SSH connections use the encrypted local copy; session events upload when sync succeeds. Revocation reaches a disconnected client at its next successful sync.",
+      "That also means private hosts work. A host reachable through your laptop’s private route can work in direct desktop SSH. Browser SSH works only if the gateway has an appropriate route of its own.",
+      "Direct SSH needs a route from this computer to the saved destination. Agent-only and gateway-local hosts still depend on their server path. Failed direct SSH attempts show a reason and retry controls; they do not automatically fall back to the gateway."
     ]
   },
   {
@@ -69,9 +44,9 @@ const sections = [
     heading: "How credentials reach your machine",
     body: [
       "Connecting directly means the credential has to be on your computer, and that is worth being precise about rather than glossing over.",
-      "Saved credentials live encrypted with AES-256-GCM in the vault. When you open a direct session the server checks your role, your access to that specific host, your workspace's policy, and whether this machine is an enrolled and unrevoked device — in that order, before anything is decrypted. Only then does it issue a lease: material for one host, one session, valid for about a minute.",
-      "The lease is held in the app's main process, wiped from memory once the SSH handshake completes, and never written to disk or handed to the interface layer. Every issue is written to the audit log with the machine that asked, and you can revoke a machine from Settings so it gets nothing further.",
-      "It does not grant access you did not already have: a lease is only ever issued for a host you could open a relayed session on anyway. It changes where the plaintext lives and who is on the wire — which is exactly what people asking for a native client are asking for."
+      "Server vault entries use AES-256-GCM encryption. During online preparation the API checks role, host access, organization policy and device authorization before supplying offline SSH material for approved hosts.",
+      "Offline credentials and workspace data are stored with the operating system’s protected storage in the desktop main process. The renderer does not receive private keys or passwords. Windows uses DPAPI, macOS uses Keychain, and Linux needs a real secret service rather than a plaintext fallback.",
+      "Prepared offline access can outlast an API outage. The client learns a device or policy revocation at its next successful sync; change accepted credentials on the host if previously issued authentication material must stop working immediately."
     ]
   },
   {
@@ -122,12 +97,12 @@ const faqs = [
   {
     question: "Does my SSH traffic go through your servers?",
     answer:
-      "Not in direct mode — the app opens the connection to your host itself, and our gateway has no socket in that path. It goes through the gateway only when you choose to relay: a host we can route to but your machine cannot, an RDP session, or a machine reached through the Onshell agent. The terminal always shows which path it is using."
+      "Desktop SSH connects from your computer directly to the reachable SSH host. Browser SSH uses the gateway. Agent-only and gateway-local access have different dependencies; direct SSH failures do not automatically switch to a gateway connection."
   },
   {
     question: "Where are my SSH keys stored?",
     answer:
-      "Encrypted with AES-256-GCM in the vault on the server, so they are shared with your team without anyone being shown the key. For a direct connection the app receives a short-lived lease for one host and one session, holds it in memory only, and wipes it once the connection is established. It is never written to disk on your machine."
+      "Server credentials are encrypted in the vault. Authorized desktop offline material is also stored locally using operating-system protection after initial sync. Signing out removes the local account data; closing the app preserves it and pending changes."
   },
   {
     question: "Can I use it without an internet connection?",
@@ -203,7 +178,6 @@ const structuredData = {
       "@id": `${absoluteUrl("/desktop")}#howto`,
       name: "How to connect to a server with Onshell Desktop",
       description: "Install the app, point it at your Onshell server, and open a direct SSH session.",
-      totalTime: "PT5M",
       step: [
         {
           "@type": "HowToStep",

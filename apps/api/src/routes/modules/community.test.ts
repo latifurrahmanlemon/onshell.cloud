@@ -208,6 +208,18 @@ it("reports duplicate slugs clearly", async () => {
   expect(res.json().message).toContain("unique slug");
 });
 
+it("accepts every new campaign guide through the real admin publishing schema", () => {
+  const source = JSON.parse(readFileSync(new URL("../../../prisma/content/community-100.json", import.meta.url), "utf8"));
+  expect(source).toHaveLength(100);
+  for (const post of source) {
+    const parsed = communityPostSchema.safeParse({
+      ...post, authorName: "Onshell", coverImage: null, coverAlt: "",
+      status: "PUBLISHED", publishedAt: "2026-10-29T03:00:00Z"
+    });
+    expect(parsed.success, post.slug).toBe(true);
+  }
+});
+
 it("imports all twenty original guides once with stable daily dates", () => {
   const sql = readFileSync(new URL("../../../prisma/migrations/20260926090000_community_cms/migration.sql", import.meta.url), "utf8");
   const source = JSON.parse(readFileSync(new URL("../../../../../docs/community-starter-posts.json", import.meta.url), "utf8"));

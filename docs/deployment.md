@@ -1,5 +1,21 @@
 # Deployment
 
+## October SEO and additional content update
+
+Update API and web together and apply `20261028090000_community_campaign` through
+the normal pull/install/generate/migrate procedure below. Then run
+`yarn community:seed --dry-run`, review the dates, and import with
+`yarn community:seed --apply` before the build and service reload. The regular
+`db:seed` does not replace this content-import step. This adds 100 guides, twice
+daily at 09:00 and 21:00 Bangladesh time for 50 days. A late first import starts
+the following morning; reruns preserve all admin edits and deletions. No cron,
+daily build or desktop release is required.
+
+Submit `/sitemap.xml` to Search Console. It now indexes `/sitemaps/pages.xml` and
+`/sitemaps/community.xml`; `/sitemap` is the human-readable directory. Purge/bypass
+proxy caches and special sitemap rules for these routes and the existing
+community routes. See [seo.md](seo.md) for exact commands and verification.
+
 ## Local Development
 
 ```bash

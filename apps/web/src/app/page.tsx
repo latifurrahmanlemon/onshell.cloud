@@ -322,6 +322,7 @@ const structuredData = {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
+        "@id": `${SITE_URL}/#logo`,
         url: `${SITE_URL}/icons/icon-512.png`,
         width: 512,
         height: 512
@@ -340,7 +341,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: site.name,
-      description: "The best browser-based SSH client for teams.",
+      description: "Browser SSH, direct desktop access and server workflows for teams.",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en"
     },
@@ -348,7 +349,7 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: SITE_URL,
-      name: "Onshell.cloud — the best browser-based SSH client for teams",
+      name: "Onshell — browser SSH and desktop server workspace",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#software` },
       primaryImageOfPage: { "@id": `${SITE_URL}/#logo` }
@@ -367,25 +368,7 @@ const structuredData = {
         "A browser-based SSH client for teams. Open full audited terminals, manage files over SFTP, and launch RDP desktops from any browser tab, with keys stored in an encrypted vault and every session recorded.",
       featureList: featureCards.map((card) => card.title),
       softwareHelp: { "@id": `${SITE_URL}/browser-ssh-client#webpage` },
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      // A free tier plus paid tiers, expressed so crawlers can read "free to
-      // start" without us inventing a review score we do not have.
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "USD",
-        lowPrice: 0,
-        highPrice: 49,
-        offerCount: plans.length,
-        offers: plans.map((plan) => ({
-          "@type": "Offer",
-          name: plan.name,
-          price: plan.price.monthly,
-          priceCurrency: "USD",
-          description: plan.description,
-          url: `${SITE_URL}/#pricing`,
-          availability: "https://schema.org/InStock"
-        }))
-      }
+      publisher: { "@id": `${SITE_URL}/#organization` }
     },
     {
       "@type": "HowTo",
@@ -393,7 +376,6 @@ const structuredData = {
       name: "How to get audited SSH access for your team in your browser",
       description:
         "Register your hosts, store credentials in the encrypted vault, invite your team with per-host roles, and open terminals from any browser.",
-      totalTime: "PT15M",
       step: steps.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -643,7 +625,7 @@ export default function PublicPage() {
               Free forever for one user — no card required
             </motion.span>
             <motion.h1 id="lp-hero-title" variants={motionVariants.fade}>
-              The best <span className="lp-grad-text">browser-based SSH client</span> for teams.
+              Your <span className="lp-grad-text">browser-based SSH client</span> for team server work.
             </motion.h1>
             <motion.p className="lp-hero-lead" variants={motionVariants.fade}>
               Open a full audited terminal in a browser tab, move files over SFTP, and reach Windows desktops over RDP.

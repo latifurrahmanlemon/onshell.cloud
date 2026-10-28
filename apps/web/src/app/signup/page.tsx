@@ -1,3 +1,4 @@
+import { privateMetadata } from "../../lib/seo";
 import type { Metadata } from "next";
 import { SignupFlow } from "./signup-flow";
 
@@ -10,11 +11,7 @@ import { SignupFlow } from "./signup-flow";
  * The route is a server component purely to carry this metadata — the form lives
  * in signup-flow.tsx as a client component, which cannot export any.
  */
-export const metadata: Metadata = {
-  title: "Create your account",
-  description: "Create a free Onshell.cloud account.",
-  robots: { index: false, follow: false, nocache: true }
-};
+export const metadata: Metadata = privateMetadata("Create your account");
 
 export default function SignupPage() {
   return <SignupFlow />;
