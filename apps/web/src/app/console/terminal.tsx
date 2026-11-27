@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { parseOsc52, osc52EmptyReply } from "@onshell/shared";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
@@ -91,6 +92,7 @@ export default function XtermTerminal({
   onStatusChange,
   injectedCommand
 }: XtermTerminalProps) {
+  const [remoteCopy, setRemoteCopy] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
   const terminalRef = useRef<Terminal | null>(null);
@@ -115,6 +117,7 @@ export default function XtermTerminal({
       theme: themeById(settingsRef.current.themeId).colors,
       minimumContrastRatio: 4.5,
       rescaleOverlappingGlyphs: true,
+      macOptionClickForcesSelection: true,
       allowProposedApi: true
     });
     const fit = new FitAddon();
@@ -385,6 +388,15 @@ export default function XtermTerminal({
 
     connect();
 
+    const oscClipboard = terminal.parser.registerOscHandler(52, data => {
+      const request = parseOsc52(data);
+      if (request.kind === "query" && socket?.readyState === WebSocket.OPEN) socket.send(osc52EmptyReply(request.selection));
+      if (request.kind === "write") {
+        setRemoteCopy(request.text);
+        if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(request.text).then(() => { if (!disposed) setRemoteCopy(current => current === request.text ? null : current); }).catch(() => {});
+      }
+      return true;
+    });
     const dataDisposable = terminal.onData((data) => {
       if (socket?.readyState === WebSocket.OPEN) socket.send(data);
     });
@@ -407,6 +419,7 @@ export default function XtermTerminal({
       window.removeEventListener("online", retryNow);
       observer.disconnect();
       dataDisposable.dispose();
+      oscClipboard.dispose();
       resizeDisposable.dispose();
       // Detached before closing: a retry swaps the URL, and the outgoing
       // socket's close event would otherwise report the *new* tab as closed.
@@ -458,6 +471,7 @@ export default function XtermTerminal({
   return (
     <div className="xterm-host" data-status={status} style={{ background: themeById(settings.themeId).colors.background }}>
       <div className="xterm-container" ref={containerRef} />
+      {remoteCopy !== null && <div role="status" className="terminal-clipboard-notice"><button type="button" onClick={() => { copyToClipboard(remoteCopy); terminalRef.current?.focus(); }}>Copy terminal application text</button><button type="button" onClick={() => setRemoteCopy(null)}>Dismiss</button></div>}
     </div>
   );
 }

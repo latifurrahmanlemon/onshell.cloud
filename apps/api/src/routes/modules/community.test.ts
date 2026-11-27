@@ -209,8 +209,8 @@ it("reports duplicate slugs clearly", async () => {
 });
 
 it("accepts every new campaign guide through the real admin publishing schema", () => {
-  const source = JSON.parse(readFileSync(new URL("../../../prisma/content/community-100.json", import.meta.url), "utf8"));
-  expect(source).toHaveLength(100);
+  const source = [...JSON.parse(readFileSync(new URL("../../../prisma/content/community-100.json", import.meta.url), "utf8")), ...JSON.parse(readFileSync(new URL("../../../prisma/content/community-100-november.json", import.meta.url), "utf8"))];
+  expect(source).toHaveLength(200);
   for (const post of source) {
     const parsed = communityPostSchema.safeParse({
       ...post, authorName: "Onshell", coverImage: null, coverAlt: "",

@@ -1,5 +1,12 @@
 # Deployment
 
+Desktop 0.4.16 adds OSC 52 clipboard handling. For the additional 100 immediate
+(no-schedule) posts, run `yarn community:seed:now --dry-run`, then
+`yarn community:seed:now --apply` after install/generate/migrate and before
+build/reload. Run only from the Onshell repository root. See [seo.md](seo.md)
+for guarded commands; this importer preserves the original campaign.
+
+
 ## October SEO and additional content update
 
 Update API and web together and apply `20261028090000_community_campaign` through

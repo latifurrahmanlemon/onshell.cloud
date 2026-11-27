@@ -136,3 +136,37 @@ special Nginx sitemap rules let these paths reach Next.js.
 
 Search Console submission and DNS verification require property access. This code
 push does not assert that either external action has already happened.
+
+## November: 100 additional guides, immediate publication
+
+`apps/api/prisma/content/community-100-november.json` contains 100 additional
+compact troubleshooting guides covering terminal clipboard, SSH, SFTP, notes,
+sync, deployment, security and content discovery. All are imported with the same
+current publication timestamp: **no daily schedule**. The earlier scheduled
+campaign is independent and is not changed. The importer uses its own stable
+campaign marker; reruns preserve admin edits and deletions.
+
+Run from the **Onshell** repository root on `dev`, not the RDConnect checkout:
+
+```bash
+cd /home/onshell/htdocs/onshell.cloud &&
+git switch dev &&
+git pull --ff-only origin dev &&
+corepack yarn install --immutable &&
+corepack yarn db:generate &&
+corepack yarn db:deploy &&
+corepack yarn community:seed:now --dry-run
+```
+
+Then apply and deploy:
+
+```bash
+corepack yarn community:seed:now --apply &&
+corepack yarn build &&
+pm2 reload ecosystem.config.cjs --update-env
+```
+
+Direct equivalent from that root: `node scripts/seed-community-now.mjs --apply`.
+The campaign-marker migration from the earlier SEO release must be present; this
+update adds no further schema migration. Review content in Admin > Community; RSS
+and the published sitemap use the same publication gate.

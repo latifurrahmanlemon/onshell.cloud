@@ -37,7 +37,8 @@
     "db:backup": "bash scripts/backup-mysql.sh",
     "db:backup:win": "powershell -ExecutionPolicy Bypass -File scripts/backup-mysql.ps1",
     "agent:build": "node scripts/build-agent.mjs",
-    "community:seed": "node scripts/seed-community.mjs"
+    "community:seed": "node scripts/seed-community.mjs",
+    "community:seed:now": "node scripts/seed-community-now.mjs"
   },
   "devDependencies": {
     "prettier": "^3.4.2",

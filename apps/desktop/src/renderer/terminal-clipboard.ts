@@ -26,6 +26,8 @@ export function terminalClipboardAction(
     if (key === "v") return "paste";
     return undefined;
   }
+  if (key === "insert" && event.shiftKey && !event.ctrlKey) return "paste";
+  if (key === "insert" && event.ctrlKey) return "copy";
   if (!event.ctrlKey) return undefined;
   if (key === "c" && (event.shiftKey || hasSelection)) return "copy";
   if (key === "v") return "paste";

@@ -348,3 +348,27 @@ Everything below is what that workflow does under the hood. That workflow is pub
 installer with an updater is a remote code execution channel, and the only honest
 answer to "what is in the binary you want me to run as myself" is a recipe anyone can
 read.
+
+## Desktop 0.4.16: terminal application clipboard
+
+Remote terminal applications can copy UTF-8 text through OSC 52 (up to 1,000,000
+decoded bytes). This includes selections longer than 512 characters. The client
+consumes the sequence rather than displaying it. Remote clipboard reads return
+an empty value; intentional Paste still uses the local clipboard through a user
+action. Clipboard writes from a remote application replace the local clipboard.
+
+In mouse-aware full-screen apps, hold Shift while selecting text. macOS also
+supports Option-click forced selection. Use the application's own Copy action
+for content outside the currently rendered screen. Windows/Linux support
+Ctrl+Insert and Shift+Insert in addition to existing shortcuts. Ctrl+C without
+a selection still interrupts the remote program. Pasting uses xterm's paste
+method so bracketed-paste mode is preserved when the remote application enables it.
+
+Browser permission can prevent background clipboard writes; use the displayed
+Copy terminal application text button to complete the copy with a user gesture.
+Malformed/oversized requests are ignored. A multiplexer such as tmux may need
+its own configured OSC forwarding; the client cannot copy text a remote program
+or multiplexer never sends. Verify that layer separately.
+
+Protocol references: https://invisible-island.net/xterm/ctlseqs/ctlseqs.html
+and https://xtermjs.org/docs/api/terminal/interfaces/iparser/

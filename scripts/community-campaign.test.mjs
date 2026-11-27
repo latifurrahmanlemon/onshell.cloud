@@ -132,3 +132,19 @@ describe("one-time community campaign", () => {
     );
   });
 });
+
+it("imports the additional November guides immediately with independent identities", async () => {
+ const extra = JSON.parse(readFileSync(new URL("../apps/api/prisma/content/community-100-november.json", import.meta.url), "utf8"));
+ validateCampaign(extra);
+ expect(extra.some(p => posts.some(old => old.slug === p.slug))).toBe(false);
+ const now = new Date("2026-11-27T06:00:00Z");
+ const options = { immediate: true, campaignId: "onshell-guides-2026-11-immediate-100", idPrefix: "community-nov26" };
+ const rows = campaignRows(extra, now, options);
+ expect(rows).toHaveLength(100);
+ expect(rows.every(p => p.publishedAt.getTime() === now.getTime())).toBe(true);
+ expect(rows[0].id).toBe("community-nov26-001");
+ const tx = { communityCampaign: { findUnique: vi.fn(async () => ({id: options.campaignId})), create: vi.fn() }, communityPost: { createMany: vi.fn() } };
+ expect((await importCampaign({$transaction: async fn => fn(tx)},extra,now,options)).imported).toBe(false);
+ expect(tx.communityCampaign.findUnique).toHaveBeenCalledWith({where:{id:options.campaignId}});
+ expect(tx.communityPost.createMany).not.toHaveBeenCalled();
+});

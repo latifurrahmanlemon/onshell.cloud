@@ -1,3 +1,4 @@
+import { parseOsc52, osc52EmptyReply } from "@onshell/shared";
 /**
  * One xterm.js instance, bound to one terminal in the main process.
  *
@@ -34,6 +35,8 @@ const THEMES: Record<AppearanceSettings["terminalTheme"], NonNullable<Constructo
 };
 
 export function TerminalPane({ terminalId, appearance, visible, position = "primary", focusRequest = 0 }: Props) {
+  const [clipboardError, setClipboardError] = useState("");
+  const clipboardFailure = () => setClipboardError("Clipboard access failed. Try Copy or Paste again from the terminal menu.");
   const hostRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal>(null);
@@ -83,6 +86,7 @@ export function TerminalPane({ terminalId, appearance, visible, position = "prim
       // grow the renderer's heap without limit.
       scrollback: 10_000,
       allowProposedApi: true,
+      macOptionClickForcesSelection: true,
       theme: THEMES[appearance.terminalTheme]
     });
     const fit = new FitAddon();
@@ -99,19 +103,27 @@ export function TerminalPane({ terminalId, appearance, visible, position = "prim
       if (action === "copy") {
         event.preventDefault();
         const selection = term.getSelection();
-        if (selection) void bridge.clipboard.writeText(selection);
+        if (selection) void bridge.clipboard.writeText(selection).catch(clipboardFailure);
         return false;
       }
       if (action === "paste") {
         event.preventDefault();
         void bridge.clipboard.readText().then((text) => {
           if (text) term.paste(text);
-        });
+        }).catch(clipboardFailure);
         return false;
       }
       return true;
     });
 
+    const oscClipboard = term.parser.registerOscHandler(52, async data => {
+      const request = parseOsc52(data);
+      if (request.kind === "query") bridge.terminals.write(terminalId, osc52EmptyReply(request.selection));
+      if (request.kind === "write") {
+        try { await bridge.clipboard.writeText(request.text); } catch { clipboardFailure(); }
+      }
+      return true;
+    });
     const input = term.onData((data) => bridge.terminals.write(terminalId, data));
 
     const unsubscribe = bridge.terminals.onEvent((event) => {
@@ -143,6 +155,7 @@ export function TerminalPane({ terminalId, appearance, visible, position = "prim
       observer.disconnect();
       unsubscribe();
       input.dispose();
+      oscClipboard.dispose();
       term.dispose();
       termRef.current = null;
       fitRef.current = null;
@@ -211,6 +224,7 @@ export function TerminalPane({ terminalId, appearance, visible, position = "prim
       }}
     >
       <div className="terminal-pane__host" ref={hostRef} />
+      {clipboardError && <div role="alert" className="terminal-clipboard-notice">{clipboardError}<button type="button" onClick={() => setClipboardError("")}>Dismiss</button></div>}
       {contextMenu && (
         <div
           className="terminal-context-menu"
@@ -219,14 +233,14 @@ export function TerminalPane({ terminalId, appearance, visible, position = "prim
           onPointerDown={(event) => event.stopPropagation()}
           onMouseDown={(event) => event.preventDefault()}
         >
-          <button disabled={!contextMenu.selection} title={contextMenu.selection ? "Copy selected text" : "Select terminal text first, or choose Copy all"} onClick={() => void copySelection()} role="menuitem" type="button">
+          <button disabled={!contextMenu.selection} title={contextMenu.selection ? "Copy selected text" : "Select terminal text first, or choose Copy all"} onClick={() => void copySelection().catch(clipboardFailure)} role="menuitem" type="button">
             <span>Copy</span><kbd>{/Mac/.test(navigator.platform) ? "⌘C" : "Ctrl+C"}</kbd>
           </button>
           <button onClick={() => { termRef.current?.selectAll(); setContextMenu(undefined); termRef.current?.focus(); }} role="menuitem" type="button">
             <span>Select all</span>
           </button>
-          <button onClick={() => void copyAll()} role="menuitem" type="button"><span>Copy all</span></button>
-          <button onClick={() => void pasteClipboard()} role="menuitem" type="button">
+          <button onClick={() => void copyAll().catch(clipboardFailure)} role="menuitem" type="button"><span>Copy all</span></button>
+          <button onClick={() => void pasteClipboard().catch(clipboardFailure)} role="menuitem" type="button">
             <span>Paste</span><kbd>{/Mac/.test(navigator.platform) ? "⌘V" : "Ctrl+V"}</kbd>
           </button>
         </div>

@@ -11,6 +11,11 @@ const key = (value: string, patch: Partial<KeyboardEvent> = {}) => ({
 });
 
 describe("terminalClipboardAction", () => {
+  it("supports Insert shortcuts without changing ordinary Insert", () => {
+    expect(terminalClipboardAction(key("Insert", { ctrlKey: true }), false, true)).toBe("copy");
+    expect(terminalClipboardAction(key("Insert", { shiftKey: true }), false, false)).toBe("paste");
+    expect(terminalClipboardAction(key("Insert"), false, false)).toBeUndefined();
+  });
   it("uses macOS Command shortcuts", () => {
     expect(terminalClipboardAction(key("c", { metaKey: true }), true, true)).toBe("copy");
     expect(terminalClipboardAction(key("v", { metaKey: true }), true, false)).toBe("paste");

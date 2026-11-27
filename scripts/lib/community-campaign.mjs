@@ -91,10 +91,10 @@ export function validateCampaign(posts) {
       throw new Error(`Missing practical checklist: ${p.slug}`);
   }
 }
-export function campaignRows(posts, start) {
+export function campaignRows(posts, start, options = {}) {
   validateCampaign(posts);
   return posts.map((post, index) => ({
-    id: `community-oct26-${String(index + 1).padStart(3, "0")}`,
+    id: `${options.idPrefix ?? "community-oct26"}-${String(index + 1).padStart(3, "0")}`,
     slug: post.slug,
     title: post.title,
     category: post.category,
@@ -109,17 +109,18 @@ export function campaignRows(posts, start) {
     coverImage: null,
     coverAlt: "",
     status: "PUBLISHED",
-    publishedAt: new Date(start.getTime() + index * 12 * 3600000),
+    publishedAt: new Date(start.getTime() + (options.immediate ? 0 : index * 12 * 3600000)),
   }));
 }
-export async function importCampaign(prisma, posts, start) {
+export async function importCampaign(prisma, posts, start, options = {}) {
+  const importId = options.campaignId ?? campaignId;
   return prisma.$transaction(
     async (tx) => {
       const existing = await tx.communityCampaign.findUnique({
-        where: { id: campaignId },
+        where: { id: importId },
       });
       if (existing) return { imported: false, ...existing };
-      const rows = campaignRows(posts, start);
+      const rows = campaignRows(posts, start, options);
       const collision = await tx.communityPost.findFirst({
         where: {
           OR: [
@@ -134,12 +135,12 @@ export async function importCampaign(prisma, posts, start) {
           `Existing post collides with campaign slug ${collision.slug}. Import stopped without changes.`,
         );
       await tx.communityCampaign.create({
-        data: { id: campaignId, startAt: start, postCount: rows.length },
+        data: { id: importId, startAt: start, postCount: rows.length },
       });
       await tx.communityPost.createMany({ data: rows });
       return {
         imported: true,
-        id: campaignId,
+        id: importId,
         startAt: start,
         postCount: rows.length,
       };

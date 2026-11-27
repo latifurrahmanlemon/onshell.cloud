@@ -4097,3 +4097,7 @@ body:has(.console-mobile-nav[open]) { overflow: hidden; }
   .console-page .drawer-overlay { padding: 12px; }
   .console-page .drawer-card { max-height: calc(100dvh - 24px); width: 100%; min-width: 0; }
 }
+
+.xterm-host { position: relative; }
+.terminal-clipboard-notice { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 5; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); display: flex; flex-wrap: wrap; gap: 8px; }
+.terminal-clipboard-notice button { min-height: 44px; padding: 8px 12px; }
