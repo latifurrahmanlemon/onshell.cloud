@@ -1,10 +1,8 @@
 import fs from "node:fs";
 import {
   campaignRows,
-  
   importCampaign,
   validateCampaign,
-
 } from "./lib/community-campaign.mjs";
 // Match the deployment's repo-root .env without printing secrets. Shell env wins.
 const envFile = new URL("../.env", import.meta.url);
@@ -24,26 +22,26 @@ if (fs.existsSync(envFile))
     process.env[key] ??= value;
   }
 const args = process.argv.slice(2);
-if (
-  args.some(
-    (arg) =>
-      arg !== "--apply" && arg !== "--dry-run",
-  )
-)
-  throw new Error(
-    "Usage: yarn community:seed:now [--dry-run | --apply]",
-  );
+if (args.some((arg) => arg !== "--apply" && arg !== "--dry-run"))
+  throw new Error("Usage: yarn community:seed:now [--dry-run | --apply]");
 if (args.includes("--apply") && args.includes("--dry-run"))
   throw new Error("Choose --apply or --dry-run.");
 const posts = JSON.parse(
   fs.readFileSync(
-    new URL("../apps/api/prisma/content/community-100-november.json", import.meta.url),
+    new URL(
+      "../apps/api/prisma/content/community-100-november.json",
+      import.meta.url,
+    ),
     "utf8",
   ),
 );
 validateCampaign(posts);
 const start = new Date();
-const options = { campaignId: "onshell-guides-2026-11-immediate-100", idPrefix: "community-nov26", immediate: true };
+const options = {
+  campaignId: "onshell-guides-2026-11-immediate-100",
+  idPrefix: "community-nov26",
+  immediate: true,
+};
 const rows = campaignRows(posts, start, options);
 const display = (value) =>
   new Intl.DateTimeFormat("en-GB", {
