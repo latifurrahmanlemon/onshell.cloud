@@ -17,6 +17,15 @@ on:
   push:
     tags: ["desktop-v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing desktop-v tag to build and publish; blank builds artifacts only'
+        required: false
+        type: string
+      mac_only:
+        description: 'Build only macOS (repair missing Mac installers)'
+        default: false
+        type: boolean
 
 # Read-only: the release is published on the separate onshell-downloads repo
 # with a PAT (DOWNLOADS_TOKEN), not with the automatic token, so this job never
@@ -35,17 +44,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: macos-14
-            platform: mac
-          # windows-2022, not windows-latest: latest is now Server 2025, whose
-          # Visual Studio the node-gyp bundled with @electron/rebuild cannot
-          # detect ("Could not find any Visual Studio installation to use"), so
-          # the node-pty rebuild dies before packaging starts.
-          - os: windows-2022
-            platform: win
-          - os: ubuntu-latest
-            platform: linux
+        # macos-14 was retired by GitHub on 2026-11-02.
+        # Pin Windows 2022 for the native module compiler toolchain.
+        include: ${{ fromJSON(inputs.mac_only && '[{"os":"macos-15","platform":"mac"}]' || '[{"os":"macos-15","platform":"mac"},{"os":"windows-2022","platform":"win"},{"os":"ubuntu-latest","platform":"linux"}]') }}
 
     runs-on: ${{ matrix.os }}
     # electron-builder downloads platform toolchains and rebuilds node-pty and
@@ -54,6 +55,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref }}
+
+      - name: Validate release source
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^desktop-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected an existing desktop-vX.Y.Z tag."
+            exit 1
+          fi
+          node -e 'const p=require("./apps/desktop/package.json"); if (`desktop-v${p.version}` !== process.env.RELEASE_TAG) { throw new Error("Release tag does not match checked-out desktop version"); }'
 
       # Two setup-node calls: Corepack must be active before `cache: yarn` shells
       # out to `yarn cache dir`, or the runner's Yarn 1.22 answers and refuses a
@@ -220,12 +236,13 @@ jobs:
       # `gh release create` races across the three legs; `|| true` makes the
       # loser of that race fall straight through to upload against the release
       # the winner made. shell: bash normalises globbing on the Windows runner.
-      # Only on a tag: a manual run is for checking that the three legs still
-      # build, and it must not quietly publish a release nobody asked for.
+      # Manual artifact-only runs do not publish. An explicit release_tag can
+      # repair missing assets from that exact existing source tag.
       - name: Publish installers
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
         shell: bash
         env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
           GH_TOKEN: ${{ secrets.DOWNLOADS_TOKEN }}
           DOWNLOADS_REPO: ${{ vars.DOWNLOADS_REPO || 'latifurrahmanlemon/onshell-downloads' }}
         run: |
@@ -239,7 +256,7 @@ jobs:
           fi
 
           cd apps/desktop/release
-          version="${GITHUB_REF_NAME#desktop-v}"
+          version="${RELEASE_TAG#desktop-v}"
 
           # Written line by line rather than as one indented multi-line string:
           # this block is indented inside the YAML, and four leading spaces turn
@@ -256,8 +273,8 @@ jobs:
             'On first launch it asks which Onshell server to use — the hosted one, or your own deployment.' \
             > release-notes.md
 
-          gh release view "$GITHUB_REF_NAME" --repo "$DOWNLOADS_REPO" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" --repo "$DOWNLOADS_REPO" \
+          gh release view "$RELEASE_TAG" --repo "$DOWNLOADS_REPO" >/dev/null 2>&1 \
+            || gh release create "$RELEASE_TAG" --repo "$DOWNLOADS_REPO" \
                  --title "Onshell Desktop $version" \
                  --notes-file release-notes.md \
             || true
@@ -269,4 +286,4 @@ jobs:
             exit 0
           fi
           printf 'Uploading %s\n' "${files[@]}"
-          gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$DOWNLOADS_REPO" --clobber
+          gh release upload "$RELEASE_TAG" "${files[@]}" --repo "$DOWNLOADS_REPO" --clobber
