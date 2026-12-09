@@ -45,5 +45,12 @@
     "turbo": "^2.3.3",
     "typescript": "^5.7.2",
     "vitest": "^4.1.10"
+  },
+  "resolutions": {
+    "@prisma/config/deepmerge-ts": "8.0.2",
+    "@prisma/config/effect": "3.22.1",
+    "next/postcss": "8.5.34",
+    "node-gyp/tar": "8.0.2",
+    "app-builder-lib/tar": "8.0.2"
   }
 }

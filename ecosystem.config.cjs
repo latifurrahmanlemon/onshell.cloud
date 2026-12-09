@@ -80,7 +80,7 @@ const common = {
   exec_mode: "fork",
   instances: 1,
   autorestart: true,
-  max_memory_restart: "512M",
+  max_memory_restart: "1024M",
   time: true,
 };
 
@@ -92,7 +92,7 @@ module.exports = {
       cwd: path.join(root, "apps/web"),
       // Run the Next.js production server directly so the port is explicit.
       script: path.join(root, "node_modules/next/dist/bin/next"),
-      args: `start -p ${WEB_PORT}`,
+      args: `start -p ${WEB_PORT} -H 127.0.0.1`,
       interpreter: "node",
       env: {
         NODE_ENV: "production",
