@@ -17,6 +17,8 @@ const snippetSchema = z.object({
 });
 
 const snippetPatchSchema = snippetSchema.partial().extend({
+  sortOrder: snippetSchema.shape.sortOrder.removeDefault().optional(),
+  scope: snippetSchema.shape.scope.removeDefault().optional(),
   hostId: z.string().nullable().optional()
 });
 

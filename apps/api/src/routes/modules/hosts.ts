@@ -28,6 +28,7 @@ const hostSchema = z.object({
 });
 
 const hostPatchSchema = hostSchema.partial().extend({
+  tags: hostSchema.shape.tags.removeDefault().optional(),
   group: z.string().nullable().optional()
 });
 

@@ -53,7 +53,16 @@ const planSchema = z.object({
  * against, so it is fixed after creation — renaming it would silently break
  * every existing checkout link.
  */
-const planUpdateSchema = planSchema.omit({ code: true }).partial();
+// Zod 4 applies defaults even inside optional fields. Keep them creation-only.
+const planUpdateSchema = planSchema.omit({ code: true }).partial().extend({
+  currency: planSchema.shape.currency.removeDefault().optional(),
+  features: planSchema.shape.features.removeDefault().optional(),
+  isActive: planSchema.shape.isActive.removeDefault().optional(),
+  isFree: planSchema.shape.isFree.removeDefault().optional(),
+  isFeatured: planSchema.shape.isFeatured.removeDefault().optional(),
+  trialDays: planSchema.shape.trialDays.removeDefault().optional(),
+  displayOrder: planSchema.shape.displayOrder.removeDefault().optional()
+});
 
 const turnstileSchema = z.object({
   siteKey: z.string().trim().max(120).optional(),
