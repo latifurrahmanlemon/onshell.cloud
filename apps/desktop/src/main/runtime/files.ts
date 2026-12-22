@@ -308,7 +308,9 @@ export async function openFileSession(target: FileSessionTarget): Promise<FileSe
       ...(lease.credential.kind === "privateKey"
         ? { privateKey: material }
         : { password: material.toString("utf8") }),
-      readyTimeout: 20_000
+      readyTimeout: 20_000,
+      keepaliveInterval: 10_000,
+      keepaliveCountMax: 3
     });
   });
 

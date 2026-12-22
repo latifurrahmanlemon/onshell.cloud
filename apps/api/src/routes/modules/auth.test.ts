@@ -403,6 +403,22 @@ describe("POST /auth/organizations/:organizationId/switch", () => {
 });
 
 describe("the active workspace over a session's lifetime", () => {
+  it("keeps the current token when loading account details fails before rotation", async () => {
+    const app = await buildApp();
+    const { refreshToken } = await signIn(app);
+    const refresh = () => app.inject({ method: "POST", url: "/auth/refresh", payload: { refreshToken } });
+    const count = vi.spyOn(db.prisma.oAuthAccount, "count").mockRejectedValueOnce(new Error("DB unavailable"));
+    try {
+      expect((await refresh()).statusCode).toBe(500);
+      const row = db.store.refreshTokens.find((item) => item.tokenHash === hashToken(refreshToken));
+      expect(row?.revokedAt).toBeNull();
+      expect((await refresh()).statusCode).toBe(200);
+      expect(row?.revokedAt).toBeInstanceOf(Date);
+    } finally {
+      count.mockRestore();
+    }
+  });
+
   it("survives /auth/refresh, which the clients call on any 401 and on tab focus", async () => {
     const app = await buildApp();
     const session = await signIn(app);

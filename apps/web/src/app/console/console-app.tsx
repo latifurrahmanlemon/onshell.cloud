@@ -983,9 +983,9 @@ export function ConsoleApp() {
           <>
             <AlertTriangle size={26} />
             <p>
-              Could not reach the API at <code>{process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000"}</code>.
-              Start the stack with <code>yarn dev</code>, then reload.
+              Could not load your workspace. Check your connection and try again.
             </p>
+            <button type="button" onClick={() => window.location.reload()}>Retry</button>
           </>
         ) : (
           <>

@@ -151,6 +151,31 @@ export function createTransport({ baseUrl, auth, fetch: fetchImpl }: TransportOp
 
 /* -------------------------------------------------------------- strategies */
 
+// A lost response can leave the server holding a new token while the client
+// still has its predecessor. Retry once inside the server's 60s rotation grace.
+// Only a confirmed rejection should reach callers as a sign-out.
+async function renew<T>(attempt: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await attempt();
+    } catch (error) {
+      if (i || (error instanceof ApiError && error.status < 500)) {
+        throw new ApiError(503, "Could not renew your session. Check your connection and retry.", "refresh_unavailable");
+      }
+      await new Promise((resolve) => setTimeout(resolve, 350));
+    }
+  }
+}
+
+async function accepted(response: Response): Promise<boolean> {
+  if (response.ok) return true;
+  if (response.status === 401) {
+    const body = await response.json().catch(() => null);
+    if (body?.error === "invalid_refresh_token" || body?.error === "missing_refresh_token") return false;
+  }
+  throw new ApiError(response.status, "Session renewal unavailable");
+}
+
 /**
  * Browser console auth: the refresh token is an httpOnly cookie, so there is
  * nothing to attach and nothing to store — `credentials: "include"` and a call
@@ -169,12 +194,16 @@ export function cookieAuth(options: { baseUrl: string; fetch?: typeof fetch } ):
   let lastRefreshAt = 0;
 
   function refresh(): Promise<boolean> {
-    inFlight ??= doFetch(`${base}/auth/refresh`, { method: "POST", credentials: "include" })
-      .then((response) => {
-        if (response.ok) lastRefreshAt = Date.now();
-        return response.ok;
+    inFlight ??= renew(async () => {
+      const response = await doFetch(`${base}/auth/refresh`, {
+        method: "POST", credentials: "include", signal: AbortSignal.timeout(15_000)
+      });
+      return accepted(response);
+    })
+      .then((ok) => {
+        if (ok) lastRefreshAt = Date.now();
+        return ok;
       })
-      .catch(() => false)
       .finally(() => {
         // Cleared on a timer rather than immediately: a burst of 401s from one
         // stale token should share a single refresh, not queue up behind it.
@@ -190,7 +219,7 @@ export function cookieAuth(options: { baseUrl: string; fetch?: typeof fetch } ):
     refresh,
     keepAlive(minAgeMs = 6 * 60 * 60 * 1000) {
       if (Date.now() - lastRefreshAt < minAgeMs) return Promise.resolve(true);
-      return refresh();
+      return refresh().catch(() => false);
     }
   };
 }
@@ -232,27 +261,30 @@ export function bearerAuth(options: BearerAuthOptions): AuthStrategy {
     adopt: options.save,
     refresh() {
       inFlight ??= (async () => {
-        const tokens = await options.load();
-        if (!tokens?.refreshToken) return false;
         try {
-          const response = await doFetch(`${base}/auth/refresh`, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ refreshToken: tokens.refreshToken })
+          const tokens = await options.load();
+          if (!tokens?.refreshToken) return false;
+          const payload = await renew(async () => {
+            if ((await options.load())?.refreshToken !== tokens.refreshToken) return null;
+            const response = await doFetch(`${base}/auth/refresh`, {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ refreshToken: tokens.refreshToken })
+            });
+            if (!(await accepted(response))) return null;
+            const pair = (await response.json()) as Partial<TokenPair>;
+            if (!pair.accessToken || !pair.refreshToken) throw new Error("Incomplete session");
+            return { accessToken: pair.accessToken, refreshToken: pair.refreshToken };
           });
-          if (!response.ok) {
-            // 401 here means the refresh token itself was rejected: revoked,
-            // expired, or already used. Anything else is a transport problem
-            // and must not sign the user out.
-            if (response.status === 401) await options.clear();
+          if ((await options.load())?.refreshToken !== tokens.refreshToken) {
+            throw new ApiError(409, "Session changed. Retry the request.");
+          }
+          if (!payload) {
+            await options.clear();
             return false;
           }
-          const payload = (await response.json()) as Partial<TokenPair>;
-          if (!payload.accessToken || !payload.refreshToken) return false;
-          await options.save({ accessToken: payload.accessToken, refreshToken: payload.refreshToken });
+          await options.save(payload);
           return true;
-        } catch {
-          return false;
         } finally {
           setTimeout(() => {
             inFlight = null;

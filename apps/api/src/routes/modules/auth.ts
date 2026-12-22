@@ -264,7 +264,8 @@ export async function issueTokens(
   config: RuntimeConfig,
   user: PublicUser,
   request?: FastifyRequest,
-  continuing?: ContinuingSession
+  continuing?: ContinuingSession,
+  rotateTokenId?: string
 ) {
   const accessToken = signAccessToken(
     {
@@ -293,6 +294,13 @@ export async function issueTokens(
   const startedAt = continuing?.startedAt ?? now;
 
   await prisma.$transaction([
+    // A failed replacement must leave the current session usable.
+    ...(rotateTokenId
+      ? [prisma.refreshToken.update({
+          where: { id: rotateTokenId, expiresAt: { gt: now } },
+          data: { revokedAt: now }
+        })]
+      : []),
     prisma.refreshToken.create({
       data: {
         userId: user.id,
@@ -1433,13 +1441,6 @@ export async function registerAuthRoutes(app: FastifyInstance, config: RuntimeCo
         return reply.code(401).send({ error: "invalid_refresh_token" });
       }
 
-      if (!tokenRow.revokedAt) {
-        await prisma.refreshToken.update({
-          where: { id: tokenRow.id },
-          data: { revokedAt: new Date() }
-        });
-      }
-
       // The workspace comes off the session row, which is the only place it
       // could survive a rotation: this handler is called on any 401 and on tab
       // focus, and before the row carried it a background refresh would silently
@@ -1464,7 +1465,8 @@ export async function registerAuthRoutes(app: FastifyInstance, config: RuntimeCo
         request,
         tokenRow.familyId
           ? { familyId: tokenRow.familyId, startedAt: tokenRow.startedAt ?? tokenRow.createdAt }
-          : undefined
+          : undefined,
+        tokenRow.revokedAt ? undefined : tokenRow.id
       );
       if (!active.fellBack) return tokens;
 
