@@ -49,8 +49,6 @@
   "resolutions": {
     "@prisma/config/deepmerge-ts": "8.0.2",
     "@prisma/config/effect": "3.22.1",
-    "next/postcss": "8.5.34",
-    "node-gyp/tar": "8.0.2",
-    "app-builder-lib/tar": "8.0.2"
+    "next/postcss": "8.5.34"
   }
 }
